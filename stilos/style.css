@@ -1,0 +1,506 @@
+:root {
+  --negro: #07090e;
+  --azul-oscuro: #0d1526;
+  --azul-tarjeta: #131f38;
+  --azul-brillo: #3b82f6;
+  --dorado: #f5c542;
+  --texto: #f1f5f9;
+  --texto-suave: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(180deg, var(--negro) 0%, var(--azul-oscuro) 50%, var(--negro) 100%);
+  color: var(--texto);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Pantalla de Bienvenida */
+.overlay-bienvenida {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 9, 14, 0.96);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  transition: opacity 0.6s ease;
+}
+
+.overlay-bienvenida.oculto {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bienvenida-card {
+  background: var(--azul-tarjeta);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  padding: 35px 25px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+}
+
+.icono-birrete {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.bienvenida-card h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--dorado);
+  margin-bottom: 10px;
+}
+
+.bienvenida-card p {
+  color: var(--texto-suave);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+/* Botones */
+.btn-principal, .btn-secundario {
+  background: linear-gradient(135deg, var(--azul-brillo), #1d4ed8);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-principal:hover, .btn-secundario:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+}
+
+/* Hero */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero-contenido {
+  max-width: 700px;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: rgba(245, 197, 66, 0.15);
+  color: var(--dorado);
+  border: 1px solid var(--dorado);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.nombre {
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+  color: var(--dorado);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.frase-destacada {
+  font-style: italic;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  margin-bottom: 25px;
+}
+
+/* Sección Música */
+.seccion-musica, .seccion-dedicatoria {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.musica-card, .dedicatoria-card {
+  background: var(--azul-tarjeta);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 25px;
+  max-width: 650px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.musica-card h3, .dedicatoria-card h3 {
+  color: var(--dorado);
+  margin-bottom: 10px;
+}
+
+.cancion-nombre {
+  font-size: 0.95rem;
+  color: #93c5fd;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.controles-musica {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.btn-control {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-play-estilo {
+  background: var(--azul-brillo);
+  width: 52px;
+  height: 52px;
+}
+
+.btn-control:hover {
+  background: var(--azul-brillo);
+}
+
+.lista-canciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.item-cancion {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: var(--texto-suave);
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.item-cancion.activa {
+  background: var(--azul-brillo);
+  color: white;
+  border-color: var(--azul-brillo);
+}
+
+/* Galería */
+.seccion-galeria {
+  padding: 50px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.titulo-seccion {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--dorado);
+  margin-bottom: 5px;
+}
+
+.subtitulo-seccion {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.foto-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(59, 130, 246, 0.25);
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+  background: var(--azul-oscuro);
+}
+
+.foto-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.foto-card:hover img {
+  transform: scale(1.07);
+}
+
+/* Modal Foto */
+.modal-foto {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-foto.abierto {
+  display: flex;
+}
+
+.modal-foto img {
+  max-width: 95%;
+  max-height: 85vh;
+  border-radius: 12px;
+  border: 2px solid var(--dorado);
+}
+
+.cerrar-modal {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+}
+
+.footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.grid-youtube {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.video-item {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.titulo-video {
+  font-size: 0.88rem;
+  color: var(--dorado);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.video-item iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: none;
+  border-radius: 10px;
+}
+
+.marco-youtube-principal {
+  margin: 14px 0 18px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: #07090e;
+}
+
+.marco-youtube-principal iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: none;
+}
+
+/* ==========================================
+   ALERTA BONITA DE CANCIONES Y GRID YOUTUBE
+   ========================================== */
+.alerta-cancion {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translate(-50%, -140%);
+  width: min(92%, 520px);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.alerta-cancion.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.alerta-cancion-contenido {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.97), rgba(30, 58, 138, 0.96));
+  border: 1.5px solid #f5c542;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+}
+
+.alerta-icono {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.alerta-titulo {
+  display: block;
+  font-size: 0.9rem;
+  color: #f5c542;
+  margin-bottom: 4px;
+}
+
+.alerta-frase {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: #f8fafc;
+}
+
+.cerrar-alerta {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #f5c542;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.marco-youtube-principal {
+  margin: 14px 0 18px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: #07090e;
+}
+
+
+.video-item {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.titulo-video {
+  font-size: 0.88rem;
+  color: #f5c542;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.video-item iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: none;
+  border-radius: 10px;
+}
+
+.alerta-cancion {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translate(-50%, -140%);
+  width: min(92%, 520px);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.alerta-cancion.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.alerta-cancion-contenido {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.97), rgba(30, 58, 138, 0.96));
+  border: 1.5px solid #f5c542;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+}
+
+.alerta-icono {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.alerta-titulo {
+  display: block;
+  font-size: 0.9rem;
+  color: #f5c542;
+  margin-bottom: 4px;
+}
+
+.alerta-frase {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: #f8fafc;
+}
+
+.cerrar-alerta {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #f5c542;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}

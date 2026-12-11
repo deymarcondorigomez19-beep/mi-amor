@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Felicidades Stely! 🎓</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <!-- Tus estilos -->
+  <link rel="stylesheet" href="stilos/style.css" />
+</head>
+<body>
+
+  <!-- Alerta bonita al cambiar a una canción con dedicatoria -->
+  <div id="alerta-cancion" class="alerta-cancion" role="status" aria-live="polite">
+    <div class="alerta-cancion-contenido">
+      <span class="alerta-icono">💌</span>
+      <div>
+        <strong id="alerta-titulo" class="alerta-titulo">Dedicatoria</strong>
+        <p id="alerta-frase" class="alerta-frase"></p>
+      </div>
+      <button type="button" id="cerrar-alerta" class="cerrar-alerta" aria-label="Cerrar mensaje">&times;</button>
+    </div>
+  </div>
+
+  <!-- Pantalla inicial para activar música y confeti -->
+  <div id="pantalla-bienvenida" class="overlay-bienvenida">
+    <div class="bienvenida-card">
+      <span class="icono-birrete">🎓</span>
+      <h2>Para Stely Yanira</h2>
+      <p>Tengo una pequeña sorpresa preparada para ti...🐈‍⬛🙀</p>
+      <button id="btn-abrir" class="btn-principal">Abrir Sorpresa ✨</button>
+    </div>
+  </div>
+
+  <!-- Portada / Hero -->
+  <header class="hero">
+    <div class="hero-contenido" data-aos="zoom-in" data-aos-duration="1000">
+      <span class="etiqueta">¡Lo lograste!</span>
+      <h1>¡Muchas Felicidades por tu Graduación Mi Vidaaaa🤠😇💖!</h1>
+      <h2 class="nombre">Stely Yanira Martínez Mamani</h2>
+      <p class="frase-destacada">
+        “Porque haberte conocido fue lo mejor que me pudo pasar en la vida...”
+      </p>
+      <button id="btn-confeti" class="btn-secundario">Celebrar 🎉</button>
+    </div>
+  </header>
+
+  <!-- Reproductor de Música MP3 -->
+  <section class="seccion-musica" data-aos="fade-up">
+    <div class="musica-card">
+      <h3>🎵 Tu Banda Sonora</h3>
+      <p id="cancion-actual" class="cancion-nombre">Cargando canción...</p>
+
+      <div class="controles-musica">
+        <button type="button" id="btn-anterior" class="btn-control">⏮</button>
+        <button type="button" id="btn-play" class="btn-control btn-play-estilo">▶</button>
+        <button type="button" id="btn-siguiente" class="btn-control">⏭</button>
+      </div>
+
+      <!-- Lista para elegir canción -->
+      <div id="lista-canciones" class="lista-canciones"></div>
+      <audio id="reproductor-audio" preload="metadata"></audio>
+    </div>
+  </section>
+
+  <!-- Dedicatoria -->
+  <section class="seccion-dedicatoria" data-aos="fade-up">
+    <div class="dedicatoria-card">
+      <h3>Un mensaje para ti mi vida❤️</h3>
+      <p>
+        Hoy celebramos un paso enorme en tu camino. Quiero que sepas que 
+        <strong>me enorgullece muchísimo cada uno de tus logros y metas mi vida </strong>, 
+        todo el esfuerzo que pusiste y la persona increíble que eres. 
+        ¡Este es solo el comienzo de todo lo grande que vas a alcanzar en esta vida jsjs!
+        <strong>TE AMO MI AMOR💗😍</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>Hecho con todo mi cariño para Stely Yanira 🫂😻✨</p>
+  </footer>
+
+  <!-- Librerías JS (AOS y Confetti) -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Tu script -->
+  <script src="script.js"></script>
+</body>
+</html>
