@@ -14,7 +14,7 @@
 </head>
 <body>
 
-  <!-- Alerta bonita al cambiar a una canción con dedicatoria -->
+  <!-- Alerta flotante para canciones y videos especiales -->
   <div id="alerta-cancion" class="alerta-cancion" role="status" aria-live="polite">
     <div class="alerta-cancion-contenido">
       <span class="alerta-icono">💌</span>
@@ -80,6 +80,59 @@
       </p>
     </div>
   </section>
+
+  <!-- Botón para pedir un beso -->
+  <section class="seccion-dedicatoria" data-aos="fade-up">
+    <div class="dedicatoria-card" style="text-align: center;">
+      <button type="button" id="btn-pedir-beso" class="btn-principal">PARA TI AMOR🫵 (ABRELO AMOR🙀)</button>
+    </div>
+  </section>
+
+  <!-- Ventana del video de beso -->
+  <div id="modal-beso" class="modal-beso" aria-hidden="true">
+    <div class="modal-beso-card">
+      <button type="button" id="cerrar-beso" class="cerrar-beso" aria-label="Cerrar video">&times;</button>
+      <p class="beso-mensaje">¡Un besito para celebrar! 💋💏😸😹</p>
+      <video id="video-beso" src="beso.mp4" playsinline preload="auto"></video>
+    </div>
+  </div>
+
+  <!-- Sección de 2 Videos Especiales -->
+  <section class="seccion-dedicatoria" data-aos="fade-up">
+    <div class="dedicatoria-card" style="text-align: center;">
+      <h3>🎥 VEELOOO AMOOR JSJSJS</h3>
+      <p class="mensaje-videos-especiales">
+        AMOR TE DEDICO ESTOS VIDEOS 😊😊
+      </p>
+      <div class="botones-videos-especiales">
+        <button
+          type="button"
+          class="btn-principal btn-video-especial"
+          data-video="video1.mp4"
+          data-titulo="Video Especial 1 💖"
+          data-alerta="“NO SOLO ME GUSTAS... TE QUIERO💗, SE QUE SOMOS JOVENES, PERO ES LO QUE SIENTO POR TI ESTO ES AMOR.”">
+          Ver Video 1 🎬
+        </button>
+        <button
+          type="button"
+          class="btn-principal btn-video-especial"
+          data-video="video2.mp4"
+          data-titulo="Video Especial 2 ✨"
+          data-alerta="“ES PARA LA CHICA QUE ME GUSTA...LE PROMETO MI CORAZON ”">
+          Ver Video 2 🎬
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ventana (Modal) para los Videos Especiales -->
+  <div id="modal-video-especial" class="modal-beso" aria-hidden="true">
+    <div class="modal-beso-card modal-video-largo">
+      <button type="button" id="cerrar-video-especial" class="cerrar-beso" aria-label="Cerrar video">&times;</button>
+      <p id="titulo-video-especial" class="beso-mensaje">Video Especial</p>
+      <video id="reproductor-video-especial" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
 
   <!-- Pie de página -->
   <footer class="footer">
