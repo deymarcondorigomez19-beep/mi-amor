@@ -71,6 +71,7 @@ function mostrarAlertaCancion(cancion) {
 btnCerrarAlerta.addEventListener("click", () => {
   alertaCancion.classList.remove("visible");
   clearTimeout(temporizadorAlerta);
+  alertaActivaPorVideo = false;
 });
 
 function cargarCancion(indice) {
@@ -172,3 +173,137 @@ document.getElementById("btn-abrir").addEventListener("click", () => {
 });
 
 document.getElementById("btn-confeti").addEventListener("click", lanzarConfeti);
+
+// ==========================================
+// 3. BOTÓN PEDIR BESO + VIDEO CORTO SIN BUCLE
+// ==========================================
+const btnPedirBeso = document.getElementById("btn-pedir-beso");
+const modalBeso = document.getElementById("modal-beso");
+const videoBeso = document.getElementById("video-beso");
+const btnCerrarBeso = document.getElementById("cerrar-beso");
+
+let musicaEstabaSonandoAntesDelBeso = false;
+
+function cerrarModalBeso(reanudarMusica = true) {
+  modalBeso.classList.remove("abierto");
+  modalBeso.setAttribute("aria-hidden", "true");
+  videoBeso.pause();
+  videoBeso.currentTime = 0;
+
+  if (reanudarMusica && musicaEstabaSonandoAntesDelBeso) {
+    reproducirAudio();
+  }
+  musicaEstabaSonandoAntesDelBeso = false;
+}
+
+btnPedirBeso.addEventListener("click", () => {
+  musicaEstabaSonandoAntesDelBeso = estaSonando;
+  if (estaSonando) {
+    pausarAudio();
+  }
+
+  lanzarConfeti();
+  modalBeso.classList.add("abierto");
+  modalBeso.setAttribute("aria-hidden", "false");
+
+  videoBeso.currentTime = 0;
+  videoBeso.play().catch(() => {});
+});
+
+videoBeso.addEventListener("ended", () => {
+  cerrarModalBeso(true);
+});
+
+btnCerrarBeso.addEventListener("click", () => {
+  cerrarModalBeso(true);
+});
+
+modalBeso.addEventListener("click", (e) => {
+  if (e.target === modalBeso) {
+    cerrarModalBeso(true);
+  }
+});
+
+// ==========================================
+// 4. DOS VIDEOS ESPECIALES + ALERTA DURANTE TODO EL VIDEO
+// ==========================================
+const botonesVideoEspecial = document.querySelectorAll(".btn-video-especial");
+const modalVideoEspecial = document.getElementById("modal-video-especial");
+const reproductorVideoEspecial = document.getElementById("reproductor-video-especial");
+const tituloVideoEspecial = document.getElementById("titulo-video-especial");
+const btnCerrarVideoEspecial = document.getElementById("cerrar-video-especial");
+
+let musicaSonandoAntesDeVideo = false;
+let alertaActivaPorVideo = false;
+
+function mostrarAlertaVideo(titulo, frase) {
+  if (!frase) {
+    ocultarAlertaVideo();
+    return;
+  }
+
+  clearTimeout(temporizadorAlerta);
+  alertaTitulo.textContent = `💌 ${titulo}`;
+  alertaFrase.textContent = frase;
+  alertaCancion.classList.add("visible");
+  alertaActivaPorVideo = true;
+}
+
+function ocultarAlertaVideo() {
+  alertaActivaPorVideo = false;
+  alertaCancion.classList.remove("visible");
+}
+
+function cerrarModalVideoEspecial(reanudarMusica = true) {
+  modalVideoEspecial.classList.remove("abierto");
+  modalVideoEspecial.setAttribute("aria-hidden", "true");
+  reproductorVideoEspecial.pause();
+  reproductorVideoEspecial.currentTime = 0;
+  reproductorVideoEspecial.removeAttribute("src");
+  reproductorVideoEspecial.load();
+
+  ocultarAlertaVideo();
+
+  if (reanudarMusica && musicaSonandoAntesDeVideo) {
+    reproducirAudio();
+  }
+  musicaSonandoAntesDeVideo = false;
+}
+
+botonesVideoEspecial.forEach((boton) => {
+  boton.addEventListener("click", () => {
+    const rutaVideo = boton.getAttribute("data-video");
+    const titulo = boton.getAttribute("data-titulo");
+    const alerta = boton.getAttribute("data-alerta");
+
+    musicaSonandoAntesDeVideo = estaSonando;
+    if (estaSonando) {
+      pausarAudio();
+    }
+
+    tituloVideoEspecial.textContent = titulo;
+    reproductorVideoEspecial.src = rutaVideo;
+    reproductorVideoEspecial.currentTime = 0;
+
+    modalVideoEspecial.classList.add("abierto");
+    modalVideoEspecial.setAttribute("aria-hidden", "false");
+
+    mostrarAlertaVideo(titulo, alerta);
+
+    reproductorVideoEspecial.play().catch(() => {});
+  });
+});
+
+reproductorVideoEspecial.addEventListener("ended", () => {
+  cerrarModalVideoEspecial(true);
+});
+
+btnCerrarVideoEspecial.addEventListener("click", () => {
+  cerrarModalVideoEspecial(true);
+});
+
+modalVideoEspecial.addEventListener("click", (e) => {
+  if (e.target === modalVideoEspecial) {
+    cerrarModalVideoEspecial(true);
+  }
+});
