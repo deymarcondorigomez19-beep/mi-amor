@@ -22,6 +22,70 @@ body {
   line-height: 1.6;
 }
 
+/* ==========================================
+   ALERTA FLOTANTE (CANCIONES Y VIDEOS)
+   ========================================== */
+.alerta-cancion {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translate(-50%, -140%);
+  width: min(92%, 520px);
+  z-index: 10050;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.alerta-cancion.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.alerta-cancion-contenido {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 58, 138, 0.98));
+  border: 1.5px solid #f5c542;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+}
+
+.alerta-icono {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.alerta-titulo {
+  display: block;
+  font-size: 0.9rem;
+  color: #f5c542;
+  margin-bottom: 4px;
+}
+
+.alerta-frase {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: #f8fafc;
+}
+
+.cerrar-alerta {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #f5c542;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
 /* Pantalla de Bienvenida */
 .overlay-bienvenida {
   position: fixed;
@@ -134,7 +198,7 @@ body {
   margin-bottom: 25px;
 }
 
-/* Sección Música */
+/* Secciones Música y Dedicatoria */
 .seccion-musica, .seccion-dedicatoria {
   padding: 20px;
   display: flex;
@@ -217,83 +281,86 @@ body {
   border-color: var(--azul-brillo);
 }
 
-/* Galería */
-.seccion-galeria {
-  padding: 50px 20px;
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.titulo-seccion {
-  font-family: 'Playfair Display', serif;
-  font-size: 2rem;
-  color: var(--dorado);
-  margin-bottom: 5px;
-}
-
-.subtitulo-seccion {
-  color: var(--texto-suave);
-  font-size: 0.9rem;
-  margin-bottom: 30px;
-}
-
-.galeria-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.foto-card {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 2px solid rgba(59, 130, 246, 0.25);
-  aspect-ratio: 4 / 5;
-  cursor: pointer;
-  background: var(--azul-oscuro);
-}
-
-.foto-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.foto-card:hover img {
-  transform: scale(1.07);
-}
-
-/* Modal Foto */
-.modal-foto {
-  display: none;
+/* ==========================================
+   MODALES DE VIDEO (BESO Y ESPECIALES)
+   ========================================== */
+.modal-beso {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.92);
-  z-index: 2000;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.modal-foto.abierto {
+  background: rgba(5, 10, 25, 0.85);
   display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 16px 20px;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
-.modal-foto img {
-  max-width: 95%;
-  max-height: 85vh;
+.modal-beso.abierto {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-beso-card {
+  position: relative;
+  width: min(92%, 380px);
+  background: linear-gradient(145deg, #0f172a, #1e3a8a);
+  border: 1.5px solid #f5c542;
+  border-radius: 18px;
+  padding: 18px 16px 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  text-align: center;
+  aspect-ratio: 16 / 9; object-fit: contain;
+}
+
+.beso-mensaje {
+  margin: 0 0 12px;
+  color: #f5c542;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.modal-beso-card video {
+  width: 100%;
+  max-height: 50vh;
+  object-fit: contain;
   border-radius: 12px;
-  border: 2px solid var(--dorado);
+  display: block;
+  background: #000;
 }
 
-.cerrar-modal {
+.cerrar-beso {
   position: absolute;
-  top: 20px;
-  right: 25px;
-  color: white;
-  font-size: 2.5rem;
+  top: 8px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #f5c542;
+  font-size: 1.5rem;
+  line-height: 1;
   cursor: pointer;
+}
+
+/* ==========================================
+   MENSAJE Y BOTONES PARA VIDEOS ESPECIALES
+   ========================================== */
+.mensaje-videos-especiales {
+  margin: 0 auto 18px;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.botones-videos-especiales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.modal-video-largo {
+  width: min(94%, 560px);
 }
 
 .footer {
@@ -302,205 +369,4 @@ body {
   color: var(--texto-suave);
   font-size: 0.85rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.grid-youtube {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-top: 15px;
-}
-
-.video-item {
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-  border-radius: 12px;
-  padding: 10px;
-}
-
-.titulo-video {
-  font-size: 0.88rem;
-  color: var(--dorado);
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.video-item iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border: none;
-  border-radius: 10px;
-}
-
-.marco-youtube-principal {
-  margin: 14px 0 18px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  background: #07090e;
-}
-
-.marco-youtube-principal iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border: none;
-}
-
-/* ==========================================
-   ALERTA BONITA DE CANCIONES Y GRID YOUTUBE
-   ========================================== */
-.alerta-cancion {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translate(-50%, -140%);
-  width: min(92%, 520px);
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.35s ease, opacity 0.35s ease;
-}
-
-.alerta-cancion.visible {
-  transform: translate(-50%, 0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.alerta-cancion-contenido {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.97), rgba(30, 58, 138, 0.96));
-  border: 1.5px solid #f5c542;
-  border-radius: 16px;
-  padding: 14px 16px;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
-  color: #ffffff;
-}
-
-.alerta-icono {
-  font-size: 1.4rem;
-  line-height: 1.2;
-}
-
-.alerta-titulo {
-  display: block;
-  font-size: 0.9rem;
-  color: #f5c542;
-  margin-bottom: 4px;
-}
-
-.alerta-frase {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.45;
-  font-style: italic;
-  color: #f8fafc;
-}
-
-.cerrar-alerta {
-  margin-left: auto;
-  background: transparent;
-  border: none;
-  color: #f5c542;
-  font-size: 1.35rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0 4px;
-}
-
-.marco-youtube-principal {
-  margin: 14px 0 18px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  background: #07090e;
-}
-
-
-.video-item {
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-  border-radius: 12px;
-  padding: 10px;
-}
-
-.titulo-video {
-  font-size: 0.88rem;
-  color: #f5c542;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.video-item iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border: none;
-  border-radius: 10px;
-}
-
-.alerta-cancion {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translate(-50%, -140%);
-  width: min(92%, 520px);
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.35s ease, opacity 0.35s ease;
-}
-
-.alerta-cancion.visible {
-  transform: translate(-50%, 0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.alerta-cancion-contenido {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.97), rgba(30, 58, 138, 0.96));
-  border: 1.5px solid #f5c542;
-  border-radius: 16px;
-  padding: 14px 16px;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
-  color: #ffffff;
-}
-
-.alerta-icono {
-  font-size: 1.4rem;
-  line-height: 1.2;
-}
-
-.alerta-titulo {
-  display: block;
-  font-size: 0.9rem;
-  color: #f5c542;
-  margin-bottom: 4px;
-}
-
-.alerta-frase {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.45;
-  font-style: italic;
-  color: #f8fafc;
-}
-
-.cerrar-alerta {
-  margin-left: auto;
-  background: transparent;
-  border: none;
-  color: #f5c542;
-  font-size: 1.35rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0 4px;
 }
